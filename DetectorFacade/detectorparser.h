@@ -1,11 +1,38 @@
 #ifndef DETECTORPARSER_H
 #define DETECTORPARSER_H
 
+#include "DetectorFacade/detectorworker.h"
+#include "DetectorFacade/datalogger.h"
+#include "DetectorFacade/chunkparser.h"
+#include "Data/DetectorData.h"
 
 class DetectorParser
 {
 public:
     DetectorParser();
+
+    bool registerDetector(uint8_t id, uint8_t dataLength);
+    void reset();
+    void receiveByte(uint8_t byte);
+
+    DetectorData getDetectorData(uint8_t id);
+
+    // Специализированные геттеры (для обратной совместимости)
+    bool getTemperature(int16_t* out);
+    bool getFuelLevel(uint16_t* out);
+    bool getDoorState(uint8_t* out);
+
+    // Статистика
+    uint32_t getTotalPackets() const;
+    uint32_t getValidPackets() const;
+    uint32_t getCrcErrors() const;
+    uint32_t getLenErrors() const;
+    uint32_t getUnknownTypeErrors() const;
+
+private:
+    DetectorWorker registry;
+    DataLogger stats;
+    ChunkParser parser;
 };
 
 #endif // DETECTORPARSER_H
