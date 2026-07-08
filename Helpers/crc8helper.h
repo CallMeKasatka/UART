@@ -3,7 +3,7 @@
 
 #include <stdint.h>
 
-class Crc8Calculator {
+class Crc8Helper {
 public:
     static const uint8_t init = 0x00;
     static const uint8_t polynomialConstanta = 0x07;

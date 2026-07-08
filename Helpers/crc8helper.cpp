@@ -1,6 +1,6 @@
 #include "crc8helper.h"
 
-uint8_t Crc8Calculator::soloByteCRC8(uint8_t crc, uint8_t data)
+uint8_t Crc8Helper::soloByteCRC8(uint8_t crc, uint8_t data)
 {
     crc ^= data;
     for (int i = 0; i < 8; ++i) {
@@ -13,7 +13,7 @@ uint8_t Crc8Calculator::soloByteCRC8(uint8_t crc, uint8_t data)
     return crc;
 }
 
-uint8_t Crc8Calculator::allChunkCRC8(const uint8_t *data, uint8_t len)
+uint8_t Crc8Helper::allChunkCRC8(const uint8_t *data, uint8_t len)
 {
     uint8_t crc = init;
     for (uint8_t i = 0; i < len; ++i) {
