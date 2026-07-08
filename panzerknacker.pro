@@ -17,4 +17,6 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
 
 HEADERS += \
+    Data/Chunk.h \
+    Data/DetectorData.h \
     Helpers/crc8helper.h
