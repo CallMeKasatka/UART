@@ -1,4 +1,8 @@
 #include "detectorworker.h"
+using namespace std;
+#include <iostream>
+#include <cstdint>
+#include <iomanip>
 
 DetectorWorker::DetectorWorker()
 {
@@ -36,18 +40,19 @@ bool DetectorWorker::correctDataChecker(uint8_t id, uint8_t length){
 bool DetectorWorker::updateDetectorData(uint8_t id, const uint8_t *data, uint8_t length)
 {
     int index = getDetectorIndexById(id);
-
-    if (index == -1){
-        return false;
-    }
-
-    if (length != vecDetectors[index].dataLength){
-        return false;
-    }
+    if (index == -1) return false;
+    if (length != vecDetectors[index].dataLength) return false;
 
     std::copy(data, data + length, vecDetectors[index].data);
-
     vecDetectors[index].isValid = true;
+
+    // --- ЛОГИРОВАНИЕ КАЖДОГО ОБНОВЛЕНИЯ ---
+    std::cout << "[LOG] Detector 0x" << std::hex << (int)id << std::dec
+              << " updated with " << (int)length << " bytes: ";
+    for (uint8_t i = 0; i < length; ++i) {
+        std::cout << std::hex << std::setw(2) << std::setfill('0') << (int)data[i] << " ";
+    }
+    std::cout << std::dec << std::endl;
 
     return true;
 }

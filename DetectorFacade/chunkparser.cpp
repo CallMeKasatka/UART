@@ -1,4 +1,6 @@
 #include "chunkparser.h"
+#include <iostream>
+using namespace std;
 
 ChunkParser::ChunkParser(DetectorWorker &worker, DataLogger &dataLogger)
     :worker(worker), dataLogger(dataLogger)
@@ -53,6 +55,8 @@ void ChunkParser::receiveByte(uint8_t byte)
         break;
     case CRC8:
         dataLogger.countTotalPacket();
+            std::cout << "DEBUG: received CRC = " << std::hex << (int)byte
+                      << ", calculated = " << std::hex << (int)receivedCRC << std::dec << std::endl;
         if(byte == receivedCRC){
             dataLogger.countValidPacket();
             parseChunk(chunkType, chunkData, chunkLen - 1);
@@ -60,6 +64,7 @@ void ChunkParser::receiveByte(uint8_t byte)
         else{
             dataLogger.countCrcError();
         }
+        resetParser();
         break;
     default:
         resetParser();

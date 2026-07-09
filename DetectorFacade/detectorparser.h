@@ -30,9 +30,9 @@ public:
     uint32_t getUnknownTypeErrors() const;
 
 private:
-    DetectorWorker registry;
-    DataLogger stats;
-    ChunkParser parser;
+    DetectorWorker worker;
+    DataLogger dataLogger;
+    ChunkParser chunkParser;
 };
 
 #endif // DETECTORPARSER_H

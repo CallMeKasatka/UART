@@ -1,31 +1,31 @@
 #include "detectorparser.h"
 
 DetectorParser::DetectorParser()
-    :parser(registry, stats)
+    : chunkParser(worker, dataLogger)
 {
 
 }
 
 bool DetectorParser::registerDetector(uint8_t id, uint8_t dataLength)
 {
-    return registry.addDetector(id, dataLength);
+    return worker.addDetector(id, dataLength);
 }
 
 void DetectorParser::reset()
 {
-    registry.invalidateAll();
-    stats.reset();
-    parser.reset();
+    worker.invalidateAll();
+    dataLogger.reset();
+    chunkParser.reset();
 }
 
 void DetectorParser::receiveByte(uint8_t byte)
 {
-    parser.receiveByte(byte);
+    chunkParser.receiveByte(byte);
 }
 
 DetectorData DetectorParser::getDetectorData(uint8_t id)
 {
-    return registry.getDetectorData(id);
+    return worker.getDetectorData(id);
 }
 
 bool DetectorParser::getTemperature(int16_t *out)
@@ -53,8 +53,25 @@ bool DetectorParser::getDoorState(uint8_t *out)
     return true;
 }
 
-uint32_t DetectorParser::getTotalPackets() const { return stats.getTotalPackets(); }
-uint32_t DetectorParser::getValidPackets() const { return stats.getValidPackets(); }
-uint32_t DetectorParser::getCrcErrors() const { return stats.getCrcErrors(); }
-uint32_t DetectorParser::getLenErrors() const { return stats.getLenErrors(); }
-uint32_t DetectorParser::getUnknownTypeErrors() const { return stats.getUnknownTypeErrors(); }
+uint32_t DetectorParser::getTotalPackets() const {
+    return dataLogger.getTotalPackets();
+}
+
+uint32_t DetectorParser::getValidPackets() const {
+    return dataLogger.getValidPackets();
+}
+
+uint32_t DetectorParser::getCrcErrors() const {
+    return dataLogger.getCrcErrors();
+}
+
+uint32_t DetectorParser::getLenErrors() const {
+    return dataLogger.getLenErrors();
+}
+
+uint32_t DetectorParser::getUnknownTypeErrors() const {
+    return dataLogger.getUnknownTypeErrors();
+}
+
+
+
