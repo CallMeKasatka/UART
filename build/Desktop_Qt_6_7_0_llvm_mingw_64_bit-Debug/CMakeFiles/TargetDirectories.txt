@@ -1,3 +1,0 @@
-C:/Users/GOATTY/Documents/TOMYAM/build/Desktop_Qt_6_7_0_llvm_mingw_64_bit-Debug/CMakeFiles/TOMYAM.dir
-C:/Users/GOATTY/Documents/TOMYAM/build/Desktop_Qt_6_7_0_llvm_mingw_64_bit-Debug/CMakeFiles/edit_cache.dir
-C:/Users/GOATTY/Documents/TOMYAM/build/Desktop_Qt_6_7_0_llvm_mingw_64_bit-Debug/CMakeFiles/rebuild_cache.dir
