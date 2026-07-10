@@ -2,6 +2,7 @@
 #include <cstdint>
 #include <iomanip>
 #include "sources/DetectorFacade/detectorparser.h"
+#include "sources/Data/GlobalDataLength.h"
 
 using namespace std;
 
@@ -38,6 +39,10 @@ static const uint8_t test_stream[] = {
 };
 
 int main() {
+    if(globalDataLength > 255){
+        return -1;
+    }
+
     DetectorParser parser;
     parser.registerDetector(0x01, 2);
     parser.registerDetector(0x02, 2);

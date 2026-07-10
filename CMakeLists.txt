@@ -12,6 +12,7 @@ add_executable(TOMYAM
     sources/DetectorFacade/detectorparser.cpp
     sources/DetectorFacade/detectorworker.cpp
     sources/Helpers/crc8helper.cpp
+    sources/Data/GlobalDataLength.h
 )
 
 # Заголовочные файлы (для отображения в IDE – необязательно)
@@ -23,6 +24,8 @@ target_sources(TOMYAM PRIVATE
     sources/DetectorFacade/detectorparser.h
     sources/DetectorFacade/detectorworker.h
     sources/Helpers/crc8helper.h
+    sources/Interfaces/IDataLogger.h    
+    sources/Interfaces/IDetectorWorker.h
 )
 
 # Добавляем корневую директорию в путь поиска заголовков
@@ -44,3 +47,4 @@ source_group("DetectorFacade" FILES
 )
 source_group("Data" FILES sources/Data/Chunk.h sources/Data/DetectorData.h)
 source_group("Helpers" FILES sources/Helpers/crc8helper.cpp sources/Helpers/crc8helper.h)
+source_group("Interfaces for the tests" FILES sources/Interfaces/IDataLogger.h sources/Interfaces/IDetectorWorker.h)

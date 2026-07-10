@@ -2,31 +2,30 @@
 #define CHUNKPARSER_H
 
 #include "sources/Data/Chunk.h"
-#include "sources/Data/DetectorData.h"
-#include "sources/DetectorFacade/detectorworker.h"
-#include "sources/DetectorFacade/datalogger.h"
+#include "sources/Interfaces/IDetectorWorker.h"
+#include "sources/Interfaces/IDataLogger.h"
 #include "sources/Helpers/crc8helper.h"
+#include "sources/Data/GlobalDataLength.h"
 
-class ChunkParser
-{
+class ChunkParser {
 public:
-    ChunkParser(DetectorWorker& worker, DataLogger& dataLogger);
+    ChunkParser(IDetectorWorker& worker, IDataLogger& logger);
     void reset();
     void receiveByte(uint8_t byte);
 
 private:
-    DetectorWorker& worker;
-    DataLogger& dataLogger;
+    IDetectorWorker& worker;
+    IDataLogger& logger;
 
-    Chunk chunk;
-    uint8_t chunkLen;
-    uint8_t chunkType;
-    uint8_t chunkData[254];
-    uint8_t dataIndex;
-    uint8_t receivedCRC;
+    Chunk chunk = STX;
+    uint8_t chunkLen = 0;
+    uint8_t chunkType = 0;
+    uint8_t chunkData[globalDataLength] = {0};
+    uint8_t dataIndex = 0;
+    uint8_t receivedCRC = 0;
 
     void resetParser();
     void parseChunk(uint8_t type, const uint8_t* data, uint8_t len);
 };
 
-#endif // CHUNKPARSER_H
+#endif

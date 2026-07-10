@@ -3,43 +3,32 @@
 
 #include <vector>
 #include <stdint.h>
+#include <algorithm>
 
-#include "sources/Data/DetectorData.h"
+#include "sources/Interfaces/IDetectorWorker.h"
+#include "sources/Data/GlobalDataLength.h"
 
-using namespace std;
-
-struct DetectorTempData{
+struct DetectorTempData {
     DetectorTempData(uint8_t id, uint8_t dataLength)
-        :id(id), dataLength(dataLength){
-
-    }
-
+        :id(id), dataLength(dataLength) {}
     uint8_t id;
     uint8_t dataLength;
-    uint8_t data[255] = {0};
+    uint8_t data[globalDataLength] = {0};
     bool isValid = false;
 };
 
-class DetectorWorker
-{
+class DetectorWorker : public IDetectorWorker {
 public:
-    explicit DetectorWorker();
+    DetectorWorker() = default;
 
-    bool addDetector(uint8_t id, uint8_t length);
-    bool updateDetectorData(uint8_t id, const uint8_t* data, uint8_t length);
-
-    void invalidateAll();
-
-    vector<int8_t> getAllIds() const;
-
-    DetectorData getDetectorData(uint8_t id);
-    int getDetectorIndexById(uint8_t id) const;
+    bool addDetector(uint8_t id, uint8_t length) override;
+    bool updateDetectorData(uint8_t id, const uint8_t* data, uint8_t length) override;
+    void invalidateAll() override;
+    DetectorData getDetectorData(uint8_t id) override;
+    int getDetectorIndexById(uint8_t id) const override;
 
 private:
-    bool correctDataChecker(uint8_t id, uint8_t length);
-
-private:
-    vector<DetectorTempData> vecDetectors;
+    std::vector<DetectorTempData> vecDetectors;
 };
 
-#endif // DETECTORWORKER_H
+#endif

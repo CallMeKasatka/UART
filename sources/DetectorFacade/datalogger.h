@@ -1,25 +1,24 @@
 #ifndef DATALOGGER_H
 #define DATALOGGER_H
 
-#include <stdint.h>
+#include "sources/Interfaces/IDataLogger.h"
 
-class DataLogger
-{
+class DataLogger : public IDataLogger {
 public:
     DataLogger() = default;
 
-    void reset();
-    void countTotalPacket();
-    void countValidPacket();
-    void countCrcError();
-    void countLenError();
-    void countUnknownError();
+    void reset() override;
+    void countTotalPacket() override;
+    void countValidPacket() override;
+    void countCrcError() override;
+    void countLenError() override;
+    void countUnknownError() override;
 
-    uint32_t getTotalPackets() const;
-    uint32_t getValidPackets() const;
-    uint32_t getCrcErrors() const;
-    uint32_t getLenErrors() const;
-    uint32_t getUnknownTypeErrors() const;
+    uint32_t getTotalPackets() const override;
+    uint32_t getValidPackets() const override;
+    uint32_t getCrcErrors() const override;
+    uint32_t getLenErrors() const override;
+    uint32_t getUnknownTypeErrors() const override;
 
 private:
     uint32_t totalPackets = 0;
@@ -29,4 +28,4 @@ private:
     uint32_t unknownErrors = 0;
 };
 
-#endif // DATALOGGER_H
+#endif
