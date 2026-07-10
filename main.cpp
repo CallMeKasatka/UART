@@ -1,7 +1,7 @@
 #include <iostream>
 #include <cstdint>
 #include <iomanip>
-#include "DetectorFacade/detectorparser.h"
+#include "sources/DetectorFacade/detectorparser.h"
 
 using namespace std;
 
