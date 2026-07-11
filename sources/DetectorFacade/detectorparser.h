@@ -1,13 +1,12 @@
 #ifndef DETECTORPARSER_H
 #define DETECTORPARSER_H
 
-#include "DetectorFacade/detectorworker.h"
-#include "DetectorFacade/datalogger.h"
-#include "DetectorFacade/chunkparser.h"
-#include "Data/DetectorData.h"
+#include "sources/DetectorFacade/detectorworker.h"
+#include "sources/DetectorFacade/datalogger.h"
+#include "sources/DetectorFacade/chunkparser.h"
+#include "sources/Data/DetectorData.h"
 
-class DetectorParser
-{
+class DetectorParser {
 public:
     DetectorParser();
 
@@ -17,7 +16,7 @@ public:
 
     DetectorData getDetectorData(uint8_t id);
 
-    // Специализированные геттеры (для обратной совместимости)
+    // Специализированные геттеры
     bool getTemperature(int16_t* out);
     bool getFuelLevel(uint16_t* out);
     bool getDoorState(uint8_t* out);
@@ -35,4 +34,4 @@ private:
     ChunkParser chunkParser;
 };
 
-#endif // DETECTORPARSER_H
+#endif
