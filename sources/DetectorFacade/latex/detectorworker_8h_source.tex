@@ -1,0 +1,39 @@
+\doxysection{detectorworker.\+h}
+\hypertarget{detectorworker_8h_source}{}\label{detectorworker_8h_source}\doxymbox{\hyperlink{detectorworker_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DETECTORWORKER\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DETECTORWORKER\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <algorithm>}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}sources/Interfaces/IDetectorWorker.h"{}}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}sources/Data/GlobalDataLength.h"{}}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_detector_temp_data_a0c0aed81006506f6d5a5a8c28db56cb0}{DetectorTempData}}\ \{}
+\DoxyCodeLine{00012\ \ \ \ \ \doxymbox{\hyperlink{struct_detector_temp_data_a0c0aed81006506f6d5a5a8c28db56cb0}{DetectorTempData}}(uint8\_t\ \textcolor{keywordtype}{id},\ uint8\_t\ \doxymbox{\hyperlink{struct_detector_temp_data_a1ddcf6c653ebf3db09a8df43dca899ae}{dataLength}})}
+\DoxyCodeLine{00013\ \ \ \ \ \ \ \ \ :\doxymbox{\hyperlink{struct_detector_temp_data_aa8367920d94dff2f3d9e34b3ad96f086}{id}}(\doxymbox{\hyperlink{struct_detector_temp_data_aa8367920d94dff2f3d9e34b3ad96f086}{id}}),\ \doxymbox{\hyperlink{struct_detector_temp_data_a1ddcf6c653ebf3db09a8df43dca899ae}{dataLength}}(\doxymbox{\hyperlink{struct_detector_temp_data_a1ddcf6c653ebf3db09a8df43dca899ae}{dataLength}})\ \{\}}
+\DoxyCodeLine{00014\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{struct_detector_temp_data_aa8367920d94dff2f3d9e34b3ad96f086}{id}};}
+\DoxyCodeLine{00015\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{struct_detector_temp_data_a1ddcf6c653ebf3db09a8df43dca899ae}{dataLength}};}
+\DoxyCodeLine{00016\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{struct_detector_temp_data_aade034d86bb91082192a25f2fbfe83bf}{data}}[globalDataLength]\ =\ \{0\};}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{struct_detector_temp_data_a75e1b05ac94bc17ae332232876583877}{isValid}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00018\ \};}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_detector_worker_afb68283e30d62473f91120acf5dea454}{DetectorWorker}}\ :\ \textcolor{keyword}{public}\ IDetectorWorker\ \{}
+\DoxyCodeLine{00021\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00022\ \ \ \ \ \doxymbox{\hyperlink{class_detector_worker_afb68283e30d62473f91120acf5dea454}{DetectorWorker}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_detector_worker_a815944befd0d7336cba9c866d5118202}{addDetector}}(uint8\_t\ \textcolor{keywordtype}{id},\ uint8\_t\ length)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_detector_worker_acc84842585f05fc6e16f5cc40c889d56}{updateDetectorData}}(uint8\_t\ \textcolor{keywordtype}{id},\ \textcolor{keyword}{const}\ uint8\_t*\ data,\ uint8\_t\ length)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_detector_worker_a6c22e560d64e316d11175db810d0c474}{invalidateAll}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00027\ \ \ \ \ DetectorData\ \doxymbox{\hyperlink{class_detector_worker_a0b18afe1b6ab9b49959d87d8a53a3097}{getDetectorData}}(uint8\_t\ \textcolor{keywordtype}{id})\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_detector_worker_a64d8213f5c7d0ced1e4c4bae992a31bf}{getDetectorIndexById}}(uint8\_t\ \textcolor{keywordtype}{id})\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00031\ \ \ \ \ std::vector<DetectorTempData>\ vecDetectors;}
+\DoxyCodeLine{00032\ \};}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

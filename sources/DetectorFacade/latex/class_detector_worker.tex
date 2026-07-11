@@ -1,0 +1,79 @@
+\doxysection{Detector\+Worker Class Reference}
+\hypertarget{class_detector_worker}{}\label{class_detector_worker}\index{DetectorWorker@{DetectorWorker}}
+
+
+{\ttfamily \+\#include $<$detectorworker.\+h$>$}
+
+Inheritance diagram for Detector\+Worker:\+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_detector_worker}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_detector_worker_afb68283e30d62473f91120acf5dea454}{Detector\+Worker}} ()=default
+\item 
+bool \doxymbox{\hyperlink{class_detector_worker_a815944befd0d7336cba9c866d5118202}{add\+Detector}} (uint8\+\_\+t id, uint8\+\_\+t length) override
+\item 
+bool \doxymbox{\hyperlink{class_detector_worker_acc84842585f05fc6e16f5cc40c889d56}{update\+Detector\+Data}} (uint8\+\_\+t id, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}data, uint8\+\_\+t length) override
+\item 
+void \doxymbox{\hyperlink{class_detector_worker_a6c22e560d64e316d11175db810d0c474}{invalidate\+All}} () override
+\item 
+Detector\+Data \doxymbox{\hyperlink{class_detector_worker_a0b18afe1b6ab9b49959d87d8a53a3097}{get\+Detector\+Data}} (uint8\+\_\+t id) override
+\item 
+int \doxymbox{\hyperlink{class_detector_worker_a64d8213f5c7d0ced1e4c4bae992a31bf}{get\+Detector\+Index\+By\+Id}} (uint8\+\_\+t id) const override
+\end{DoxyCompactItemize}
+
+
+\label{class_detector_worker_doc-constructors}
+\Hypertarget{class_detector_worker_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_detector_worker_afb68283e30d62473f91120acf5dea454}\index{DetectorWorker@{DetectorWorker}!DetectorWorker@{DetectorWorker}}
+\index{DetectorWorker@{DetectorWorker}!DetectorWorker@{DetectorWorker}}
+\doxysubsubsection{\texorpdfstring{DetectorWorker()}{DetectorWorker()}}
+{\footnotesize\ttfamily \label{class_detector_worker_afb68283e30d62473f91120acf5dea454} 
+Detector\+Worker::\+\+Detector\+Worker (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+\label{class_detector_worker_doc-func-members}
+\Hypertarget{class_detector_worker_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_detector_worker_a815944befd0d7336cba9c866d5118202}\index{DetectorWorker@{DetectorWorker}!addDetector@{addDetector}}
+\index{addDetector@{addDetector}!DetectorWorker@{DetectorWorker}}
+\doxysubsubsection{\texorpdfstring{addDetector()}{addDetector()}}
+{\footnotesize\ttfamily \label{class_detector_worker_a815944befd0d7336cba9c866d5118202} 
+bool Detector\+Worker::\+add\+Detector (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{id}{, }\item[{uint8\+\_\+t}]{length}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}}
+
+\Hypertarget{class_detector_worker_a0b18afe1b6ab9b49959d87d8a53a3097}\index{DetectorWorker@{DetectorWorker}!getDetectorData@{getDetectorData}}
+\index{getDetectorData@{getDetectorData}!DetectorWorker@{DetectorWorker}}
+\doxysubsubsection{\texorpdfstring{getDetectorData()}{getDetectorData()}}
+{\footnotesize\ttfamily \label{class_detector_worker_a0b18afe1b6ab9b49959d87d8a53a3097} 
+Detector\+Data Detector\+Worker::\+get\+Detector\+Data (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{id}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}}
+
+\Hypertarget{class_detector_worker_a64d8213f5c7d0ced1e4c4bae992a31bf}\index{DetectorWorker@{DetectorWorker}!getDetectorIndexById@{getDetectorIndexById}}
+\index{getDetectorIndexById@{getDetectorIndexById}!DetectorWorker@{DetectorWorker}}
+\doxysubsubsection{\texorpdfstring{getDetectorIndexById()}{getDetectorIndexById()}}
+{\footnotesize\ttfamily \label{class_detector_worker_a64d8213f5c7d0ced1e4c4bae992a31bf} 
+int Detector\+Worker::\+get\+Detector\+Index\+By\+Id (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{id}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}}
+
+\Hypertarget{class_detector_worker_a6c22e560d64e316d11175db810d0c474}\index{DetectorWorker@{DetectorWorker}!invalidateAll@{invalidateAll}}
+\index{invalidateAll@{invalidateAll}!DetectorWorker@{DetectorWorker}}
+\doxysubsubsection{\texorpdfstring{invalidateAll()}{invalidateAll()}}
+{\footnotesize\ttfamily \label{class_detector_worker_a6c22e560d64e316d11175db810d0c474} 
+void Detector\+Worker::\+invalidate\+All (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}}
+
+\Hypertarget{class_detector_worker_acc84842585f05fc6e16f5cc40c889d56}\index{DetectorWorker@{DetectorWorker}!updateDetectorData@{updateDetectorData}}
+\index{updateDetectorData@{updateDetectorData}!DetectorWorker@{DetectorWorker}}
+\doxysubsubsection{\texorpdfstring{updateDetectorData()}{updateDetectorData()}}
+{\footnotesize\ttfamily \label{class_detector_worker_acc84842585f05fc6e16f5cc40c889d56} 
+bool Detector\+Worker::\+update\+Detector\+Data (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{id}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{data}{, }\item[{uint8\+\_\+t}]{length}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}}
+
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{detectorworker_8h}{detectorworker.\+h}}\item 
+\doxymbox{\hyperlink{detectorworker_8cpp}{detectorworker.\+cpp}}\end{DoxyCompactItemize}
