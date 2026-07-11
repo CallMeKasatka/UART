@@ -1,0 +1,129 @@
+\doxysection{Detector\+Parser Class Reference}
+\hypertarget{class_detector_parser}{}\label{class_detector_parser}\index{DetectorParser@{DetectorParser}}
+
+
+{\ttfamily \+\#include $<$detectorparser.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_detector_parser_aaec9d95e9ac81145ab70f94d7e395ea2}{Detector\+Parser}} ()
+\item 
+bool \doxymbox{\hyperlink{class_detector_parser_a2291fe89711c7869245d9e4e199208b2}{register\+Detector}} (uint8\+\_\+t id, uint8\+\_\+t data\+Length)
+\item 
+void \doxymbox{\hyperlink{class_detector_parser_acfe6cc46fcf76794676a15aeebd989ad}{reset}} ()
+\item 
+void \doxymbox{\hyperlink{class_detector_parser_a4e92c39e44d02cbaafb8b87f2c9729f5}{receive\+Byte}} (uint8\+\_\+t byte)
+\item 
+Detector\+Data \doxymbox{\hyperlink{class_detector_parser_a5a94674bdeda9bf21cc2afe6743727b4}{get\+Detector\+Data}} (uint8\+\_\+t id)
+\item 
+bool \doxymbox{\hyperlink{class_detector_parser_a2e9d99746bd0feaa5bbc52c091596801}{get\+Temperature}} (int16\+\_\+t \texorpdfstring{$\ast$}{*}out)
+\item 
+bool \doxymbox{\hyperlink{class_detector_parser_a6875b2258073d2669b715381e127eb08}{get\+Fuel\+Level}} (uint16\+\_\+t \texorpdfstring{$\ast$}{*}out)
+\item 
+bool \doxymbox{\hyperlink{class_detector_parser_a85a50eac29f54785254cbff65a434c1e}{get\+Door\+State}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}out)
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{class_detector_parser_aa29dc3930bb5a68dc8d5337b3071e36e}{get\+Total\+Packets}} () const
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{class_detector_parser_a141489fa807cfcc2a77c508740171586}{get\+Valid\+Packets}} () const
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{class_detector_parser_a1e17374af06d6501d031f758296b2af6}{get\+Crc\+Errors}} () const
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{class_detector_parser_a03cc40be656c0d92b9b16c8a3abe9598}{get\+Len\+Errors}} () const
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{class_detector_parser_a747b3cbaffd1dd38111b61c68fdd2296}{get\+Unknown\+Type\+Errors}} () const
+\end{DoxyCompactItemize}
+
+
+\label{class_detector_parser_doc-constructors}
+\Hypertarget{class_detector_parser_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_detector_parser_aaec9d95e9ac81145ab70f94d7e395ea2}\index{DetectorParser@{DetectorParser}!DetectorParser@{DetectorParser}}
+\index{DetectorParser@{DetectorParser}!DetectorParser@{DetectorParser}}
+\doxysubsubsection{\texorpdfstring{DetectorParser()}{DetectorParser()}}
+{\footnotesize\ttfamily \label{class_detector_parser_aaec9d95e9ac81145ab70f94d7e395ea2} 
+Detector\+Parser::\+\+Detector\+Parser (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+\label{class_detector_parser_doc-func-members}
+\Hypertarget{class_detector_parser_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_detector_parser_a1e17374af06d6501d031f758296b2af6}\index{DetectorParser@{DetectorParser}!getCrcErrors@{getCrcErrors}}
+\index{getCrcErrors@{getCrcErrors}!DetectorParser@{DetectorParser}}
+\doxysubsubsection{\texorpdfstring{getCrcErrors()}{getCrcErrors()}}
+{\footnotesize\ttfamily \label{class_detector_parser_a1e17374af06d6501d031f758296b2af6} 
+uint32\+\_\+t Detector\+Parser::\+get\+Crc\+Errors (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_detector_parser_a5a94674bdeda9bf21cc2afe6743727b4}\index{DetectorParser@{DetectorParser}!getDetectorData@{getDetectorData}}
+\index{getDetectorData@{getDetectorData}!DetectorParser@{DetectorParser}}
+\doxysubsubsection{\texorpdfstring{getDetectorData()}{getDetectorData()}}
+{\footnotesize\ttfamily \label{class_detector_parser_a5a94674bdeda9bf21cc2afe6743727b4} 
+Detector\+Data Detector\+Parser::\+get\+Detector\+Data (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{id}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_detector_parser_a85a50eac29f54785254cbff65a434c1e}\index{DetectorParser@{DetectorParser}!getDoorState@{getDoorState}}
+\index{getDoorState@{getDoorState}!DetectorParser@{DetectorParser}}
+\doxysubsubsection{\texorpdfstring{getDoorState()}{getDoorState()}}
+{\footnotesize\ttfamily \label{class_detector_parser_a85a50eac29f54785254cbff65a434c1e} 
+bool Detector\+Parser::\+get\+Door\+State (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{out}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_detector_parser_a6875b2258073d2669b715381e127eb08}\index{DetectorParser@{DetectorParser}!getFuelLevel@{getFuelLevel}}
+\index{getFuelLevel@{getFuelLevel}!DetectorParser@{DetectorParser}}
+\doxysubsubsection{\texorpdfstring{getFuelLevel()}{getFuelLevel()}}
+{\footnotesize\ttfamily \label{class_detector_parser_a6875b2258073d2669b715381e127eb08} 
+bool Detector\+Parser::\+get\+Fuel\+Level (\begin{DoxyParamCaption}\item[{uint16\+\_\+t \texorpdfstring{$\ast$}{*}}]{out}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_detector_parser_a03cc40be656c0d92b9b16c8a3abe9598}\index{DetectorParser@{DetectorParser}!getLenErrors@{getLenErrors}}
+\index{getLenErrors@{getLenErrors}!DetectorParser@{DetectorParser}}
+\doxysubsubsection{\texorpdfstring{getLenErrors()}{getLenErrors()}}
+{\footnotesize\ttfamily \label{class_detector_parser_a03cc40be656c0d92b9b16c8a3abe9598} 
+uint32\+\_\+t Detector\+Parser::\+get\+Len\+Errors (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_detector_parser_a2e9d99746bd0feaa5bbc52c091596801}\index{DetectorParser@{DetectorParser}!getTemperature@{getTemperature}}
+\index{getTemperature@{getTemperature}!DetectorParser@{DetectorParser}}
+\doxysubsubsection{\texorpdfstring{getTemperature()}{getTemperature()}}
+{\footnotesize\ttfamily \label{class_detector_parser_a2e9d99746bd0feaa5bbc52c091596801} 
+bool Detector\+Parser::\+get\+Temperature (\begin{DoxyParamCaption}\item[{int16\+\_\+t \texorpdfstring{$\ast$}{*}}]{out}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_detector_parser_aa29dc3930bb5a68dc8d5337b3071e36e}\index{DetectorParser@{DetectorParser}!getTotalPackets@{getTotalPackets}}
+\index{getTotalPackets@{getTotalPackets}!DetectorParser@{DetectorParser}}
+\doxysubsubsection{\texorpdfstring{getTotalPackets()}{getTotalPackets()}}
+{\footnotesize\ttfamily \label{class_detector_parser_aa29dc3930bb5a68dc8d5337b3071e36e} 
+uint32\+\_\+t Detector\+Parser::\+get\+Total\+Packets (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_detector_parser_a747b3cbaffd1dd38111b61c68fdd2296}\index{DetectorParser@{DetectorParser}!getUnknownTypeErrors@{getUnknownTypeErrors}}
+\index{getUnknownTypeErrors@{getUnknownTypeErrors}!DetectorParser@{DetectorParser}}
+\doxysubsubsection{\texorpdfstring{getUnknownTypeErrors()}{getUnknownTypeErrors()}}
+{\footnotesize\ttfamily \label{class_detector_parser_a747b3cbaffd1dd38111b61c68fdd2296} 
+uint32\+\_\+t Detector\+Parser::\+get\+Unknown\+Type\+Errors (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_detector_parser_a141489fa807cfcc2a77c508740171586}\index{DetectorParser@{DetectorParser}!getValidPackets@{getValidPackets}}
+\index{getValidPackets@{getValidPackets}!DetectorParser@{DetectorParser}}
+\doxysubsubsection{\texorpdfstring{getValidPackets()}{getValidPackets()}}
+{\footnotesize\ttfamily \label{class_detector_parser_a141489fa807cfcc2a77c508740171586} 
+uint32\+\_\+t Detector\+Parser::\+get\+Valid\+Packets (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_detector_parser_a4e92c39e44d02cbaafb8b87f2c9729f5}\index{DetectorParser@{DetectorParser}!receiveByte@{receiveByte}}
+\index{receiveByte@{receiveByte}!DetectorParser@{DetectorParser}}
+\doxysubsubsection{\texorpdfstring{receiveByte()}{receiveByte()}}
+{\footnotesize\ttfamily \label{class_detector_parser_a4e92c39e44d02cbaafb8b87f2c9729f5} 
+void Detector\+Parser::\+receive\+Byte (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{byte}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_detector_parser_a2291fe89711c7869245d9e4e199208b2}\index{DetectorParser@{DetectorParser}!registerDetector@{registerDetector}}
+\index{registerDetector@{registerDetector}!DetectorParser@{DetectorParser}}
+\doxysubsubsection{\texorpdfstring{registerDetector()}{registerDetector()}}
+{\footnotesize\ttfamily \label{class_detector_parser_a2291fe89711c7869245d9e4e199208b2} 
+bool Detector\+Parser::\+register\+Detector (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{id}{, }\item[{uint8\+\_\+t}]{data\+Length}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_detector_parser_acfe6cc46fcf76794676a15aeebd989ad}\index{DetectorParser@{DetectorParser}!reset@{reset}}
+\index{reset@{reset}!DetectorParser@{DetectorParser}}
+\doxysubsubsection{\texorpdfstring{reset()}{reset()}}
+{\footnotesize\ttfamily \label{class_detector_parser_acfe6cc46fcf76794676a15aeebd989ad} 
+void Detector\+Parser::\+reset (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{detectorparser_8h}{detectorparser.\+h}}\item 
+\doxymbox{\hyperlink{detectorparser_8cpp}{detectorparser.\+cpp}}\end{DoxyCompactItemize}
