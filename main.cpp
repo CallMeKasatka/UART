@@ -5,7 +5,7 @@
 #include <iomanip>
 
 // Раскомментировать, чтобы запустить тесты
-/*#include <gtest/gtest.h>
+#include <gtest/gtest.h>
 #include <gmock/gmock.h>
 
 int main(int argc, char** argv) {
@@ -15,11 +15,11 @@ int main(int argc, char** argv) {
     ::testing::InitGoogleTest(&argc, argv);
     ::testing::InitGoogleMock(&argc, argv);
     return RUN_ALL_TESTS();
-}*/
+}
 
 //Раскомментировать, чтобы запустить в отладке
 
-#include "sources/DetectorFacade/detectorparser.h"
+/*#include "sources/DetectorFacade/detectorparser.h"
 #include "sources/Data/GlobalDataLength.h"
 
 using namespace std;
@@ -101,4 +101,4 @@ int main() {
          << "Unknown type errors: " << parser.getUnknownTypeErrors() << "\n";
 
     return 0;
-}
+}*/
